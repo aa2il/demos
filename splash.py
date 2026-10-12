@@ -7,15 +7,27 @@
 import sys
 import tkinter as tk
 
-# create the main window
+from widgets_tk import SPLASH_SCREEN
+
+
+# Create the main window
 root = tk.Tk()
+root.title("Splish Splash")
+lab1=tk.Label(root, text="I was taking a bath!")
+lab1.pack()
+root.withdraw()
+
+if 0:
+    # Test my library routine
+    splash  = SPLASH_SCREEN(root,'splash.png',
+                            TITLE='Splash Screen')
+    root.mainloop()
+
+# Create splash screen
 win  = tk.Toplevel(root)
+win.title("Splash Screen")
 
-# disable the window bar
-#win.overrideredirect(1)
-win.title("Splish Splash")
-
-# set trasparency and make the window stay on top
+# Set trasparency and make the window stay on top
 # This doesn't work
 #root.attributes('-transparentcolor', 'white', '-topmost', True)
 if sys.platform == "linux" or sys.platform == "linux2":
@@ -29,18 +41,19 @@ elif sys.platform == "darwin":
     print('No support for Mac OS')
     sys.exit(0)
 
-# set the background image
-#labtk.Label(text='Hey')
+# Add image    
 pic = tk.PhotoImage(file='splash.png')
 #pic = tk.PhotoImage(file='splash.jpg')
-lab=tk.Label(win, bg='white', image=pic)
-lab.pack()
+lab2=tk.Label(win, bg='white', image=pic)
+lab2.pack()
 
-# move the window to center
+# Move root window to center
 root.eval('tk::PlaceWindow . Center')
 
-# schedule the window to close after 4 seconds
-win.after(4000, win.destroy)
+# Schedule splash screen to close after N seconds
+N=10
+win.after(N*1000, win.destroy)
+root.deiconify()
 
-# run the main loop
+# Main loop
 root.mainloop()

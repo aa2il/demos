@@ -1,7 +1,7 @@
 #! /usr/bin/python3
 
 # Script showing how to update a qt from a non-main thread using signals
-# From chatgpt
+# From chatgpt - seems overly complicated for a simple example
 
 import sys
 import time
