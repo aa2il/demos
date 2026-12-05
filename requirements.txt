@@ -42,6 +42,7 @@ ephem
 skyfield
 
 psutil
+requests
 
 #tkinter_unblur        # Tried this on RPi but didnt help
 
