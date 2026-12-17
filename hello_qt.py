@@ -1,4 +1,4 @@
-#! /usr/bin/python3
+#!/usr/bin/env -S uv run --script
 
 # A very simple Hello World using Qt
 
